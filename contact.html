@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Vali AI</title>
+    <meta
+      name="description"
+      content="Get in touch with the Vali AI team or join the waitlist for early access."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="./valilogo.png" />
+    <link rel="stylesheet" href="./landing.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">
+          <img src="./valilogo.png" alt="" width="28" height="28" />
+          <span>Vali AI</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span class="nav-toggle-label">Menu</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="./product.html">Product</a>
+          <a href="./features.html">Features</a>
+          <a href="./pricing.html">Pricing</a>
+          <a href="./contact.html" class="is-active" aria-current="page">Contact</a>
+        </nav>
+
+        <a class="btn btn-primary header-cta" href="./contact.html#waitlist">Join waitlist</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container reveal">
+          <p class="label">Contact</p>
+          <h1>Let's talk</h1>
+          <p class="lead">
+            Questions about Vali, or ready to join the waitlist? Reach out or fill out the form below.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="waitlist">
+        <div class="container contact-layout">
+          <div class="contact-details reveal">
+            <div class="contact-block">
+              <h3>Email</h3>
+              <p><a href="mailto:hello@valiai.com">hello@valiai.com</a></p>
+            </div>
+            <div class="contact-block">
+              <h3>General inquiries</h3>
+              <p>We typically respond within one business day.</p>
+            </div>
+            <div class="contact-block">
+              <h3>Enterprise &amp; sales</h3>
+              <p>Ask about SSO, dedicated onboarding, and custom terms for larger teams.</p>
+            </div>
+          </div>
+
+          <form class="contact-form waitlist-form reveal reveal-delay-1" action="#" method="post">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Work email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+            <div class="form-field">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" autocomplete="organization" />
+            </div>
+            <div class="form-field">
+              <label for="message">What are you hoping to solve?</label>
+              <textarea id="message" name="message"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Join waitlist</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" class="brand brand--footer">
+            <img src="./valilogo.png" alt="" width="24" height="24" />
+            <span>Vali AI</span>
+          </a>
+          <p>Clearer workplace communication, built into your draft workflow.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <p class="footer-nav-heading">Product</p>
+          <a href="./product.html">How it works</a>
+          <a href="./features.html">Features</a>
+          <a href="./pricing.html">Pricing</a>
+        </nav>
+
+        <nav class="footer-nav" aria-label="Company links">
+          <p class="footer-nav-heading">Company</p>
+          <a href="./contact.html">Contact</a>
+          <a href="mailto:hello@valiai.com">hello@valiai.com</a>
+          <a href="#">Privacy</a>
+        </nav>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Vali AI. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./landing.js"></script>
+  </body>
+</html>

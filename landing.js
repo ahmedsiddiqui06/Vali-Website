@@ -1,15 +1,52 @@
-const fadeTargets = document.querySelectorAll(".fade-up");
+const revealTargets = document.querySelectorAll(".reveal");
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  revealTargets.forEach((el) => observer.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add("is-visible"));
+}
+
+const navToggle = document.querySelector(".nav-toggle");
+const siteNav = document.querySelector(".site-nav");
+
+if (navToggle && siteNav) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = siteNav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  siteNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      siteNav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
     });
-  },
-  { threshold: 0.15 }
-);
+  });
+}
 
-fadeTargets.forEach((el) => observer.observe(el));
+const waitlistForm = document.querySelector(".waitlist-form");
+
+if (waitlistForm) {
+  waitlistForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = waitlistForm.querySelector("input[type='email']");
+    const button = waitlistForm.querySelector("button");
+
+    if (input && button) {
+      button.textContent = "You're on the list";
+      button.disabled = true;
+      input.disabled = true;
+    }
+  });
+}
